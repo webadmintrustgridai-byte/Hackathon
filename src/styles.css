@@ -1,0 +1,106 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-grid: var(--grid);
+  --color-level-green: var(--level-green);
+  --color-level-yellow: var(--level-yellow);
+  --color-level-orange: var(--level-orange);
+  --color-level-red: var(--level-red);
+  --color-level-black: var(--level-black);
+}
+
+:root {
+  --radius: 3px;
+  --background: oklch(0.99 0.002 250);
+  --foreground: oklch(0.16 0.015 250);
+  --surface: oklch(0.965 0.004 250);
+  --grid: oklch(0.91 0.008 250);
+  --card: oklch(0.995 0.002 250);
+  --card-foreground: oklch(0.16 0.015 250);
+  --popover: oklch(0.995 0.002 250);
+  --popover-foreground: oklch(0.16 0.015 250);
+  --primary: oklch(0.48 0.22 265);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.94 0.006 250);
+  --secondary-foreground: oklch(0.16 0.015 250);
+  --muted: oklch(0.94 0.006 250);
+  --muted-foreground: oklch(0.45 0.015 250);
+  --accent: oklch(0.93 0.01 250);
+  --accent-foreground: oklch(0.16 0.015 250);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.88 0.008 250);
+  --input: oklch(0.88 0.008 250);
+  --ring: oklch(0.48 0.22 265);
+  --level-green: oklch(0.58 0.18 150);
+  --level-yellow: oklch(0.72 0.17 95);
+  --level-orange: oklch(0.62 0.19 60);
+  --level-red: oklch(0.55 0.22 27);
+  --level-black: oklch(0.20 0.02 250);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    background-image:
+      linear-gradient(to right, oklch(0.88 0.008 250 / 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.88 0.008 250 / 0.45) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@utility panel {
+  background-color: color-mix(in oklch, var(--color-surface) 70%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
