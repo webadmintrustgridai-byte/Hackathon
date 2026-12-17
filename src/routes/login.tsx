@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Eye, EyeOff } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { useAuth } from "@/lib/auth-context";
@@ -94,12 +94,7 @@ function LoginPage() {
             </div>
 
             <div>
-              <div className="flex items-center justify-between">
-                <label className="label-mono mb-1.5 block text-foreground">Password</label>
-                <Link to="/forgot-password" className="text-[11px] font-semibold text-primary hover:underline">
-                  Forgot Password?
-                </Link>
-              </div>
+              <label className="label-mono mb-1.5 block text-foreground">Password</label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
