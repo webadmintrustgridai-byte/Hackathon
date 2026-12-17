@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Eye, EyeOff } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { useAuth } from "@/lib/auth-context";
 
@@ -16,6 +17,7 @@ function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [codeRequested, setCodeRequested] = useState(false);
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
@@ -26,7 +28,7 @@ function LoginPage() {
     setError("");
 
     if (!email || !password) {
-      setError("Please enter your email and password.");
+      setError("Please enter your registered email address and password.");
       return;
     }
 
@@ -59,14 +61,13 @@ function LoginPage() {
               Hackathon Participant Login
             </h1>
             <p className="mt-2 text-xs text-muted-foreground">
-              Sign in to manage your profile, team, and project deliverables.
+              Sign in with your common credentials to manage your profile, team, and deliverables.
             </p>
           </div>
 
           {registered && (
             <div className="mt-4 rounded-sm bg-primary/10 border border-primary/30 px-4 py-2.5 text-xs text-foreground">
-              Your account is ready. Your password is the first 4 letters of your name in capitals, the
-              last 4 digits of your mobile number and your 2-digit birth day. Example: BALA861131.
+              Use your registered email address and generated password to log in.
             </div>
           )}
 
@@ -79,7 +80,7 @@ function LoginPage() {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
               <label className="label-mono mb-1.5 block text-foreground">
-                Email Address
+                Registered Email Address
               </label>
               <input
                 type="email"
@@ -95,23 +96,30 @@ function LoginPage() {
             <div>
               <div className="flex items-center justify-between">
                 <label className="label-mono mb-1.5 block text-foreground">Password</label>
+                <Link to="/forgot-password" className="text-[11px] font-semibold text-primary hover:underline">
+                  Forgot Password?
+                </Link>
+              </div>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter password"
+                  autoComplete="current-password"
+                  className="w-full rounded-sm border border-input bg-background px-3.5 py-2 pr-10 text-sm text-foreground focus:border-primary focus:outline-none"
+                />
                 <button
                   type="button"
-                  onClick={() => alert("Your password is the same in all TRUSTGRID.AI portals. Reset it from the Loom Video Portal sign-in page.")}
-                  className="text-[10px] text-primary hover:underline"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground"
                 >
-                  Forgot Password?
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
-                autoComplete="current-password"
-                className="w-full rounded-sm border border-input bg-background px-3.5 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
-              />
             </div>
 
             {codeRequested && (
@@ -126,7 +134,7 @@ function LoginPage() {
                   maxLength={10}
                   value={code}
                   onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                  placeholder="Enter the code"
+                  placeholder="Enter the verification code"
                   className="w-full rounded-sm border border-input bg-background px-3.5 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
                 />
               </div>
@@ -137,7 +145,7 @@ function LoginPage() {
               disabled={isSubmitting}
               className="mt-6 w-full rounded-sm bg-primary py-3 text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 disabled:opacity-50"
             >
-              {isSubmitting ? "Signing in..." : "Login to Dashboard →"}
+              {isSubmitting ? "Signing in..." : "Login"}
             </button>
           </form>
 
@@ -147,7 +155,7 @@ function LoginPage() {
               to="/register"
               className="rounded-sm border border-border bg-surface px-4 py-2 font-semibold text-foreground hover:bg-secondary"
             >
-              Create an Account
+              Sign Up (Create Account)
             </Link>
           </div>
         </div>

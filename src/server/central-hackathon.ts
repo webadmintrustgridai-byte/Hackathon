@@ -58,6 +58,7 @@ export const central = createCentralAuth({
       if (reply["status"] !== "success") throw new Error(String(reply["message"]));
       const existing = reply["data"]?.[0]?.user_id;
       if (!existing) {
+        const nowIso = new Date().toISOString();
         await helpers.syncRecord({
           recordType: "register",
           recordKey: candidate.email,
@@ -67,10 +68,17 @@ export const central = createCentralAuth({
             action: "register",
             data: {
               id: ownId,
+              candidate_id: candidate.candidateId,
+              full_name: candidate.fullName,
               email: candidate.email,
               mobile: candidate.mobileNumber,
+              date_of_birth: candidate.dateOfBirth || "",
+              registration_date: nowIso,
+              account_status: "active",
+              application_status: "Registered",
+              last_updated: nowIso,
               role: "user",
-              created_at: new Date().toISOString(),
+              created_at: nowIso,
             },
           },
         });

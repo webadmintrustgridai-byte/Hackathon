@@ -31,14 +31,32 @@ export interface LoginResult {
 
 export type RegisterDetails = Parameters<typeof centralAuth.register>[0];
 
-interface AuthContextType {
+export interface SignupVerifyResult {
+  success: boolean;
+  verified?: boolean | undefined;
+  email?: string | undefined;
+  generatedPassword?: string | undefined;
+  message?: string | undefined;
+  restart?: boolean | undefined;
+}
+
+export interface AuthContextType {
   user: User | null;
   profile: Profile | null;
   team: Team | null;
   submission: Submission | null;
   isLoading: boolean;
   login: (email: string, password: string, code?: string) => Promise<LoginResult>;
-  registerUser: (details: RegisterDetails) => Promise<{ success: boolean; message?: string | undefined }>;
+  registerUser: (
+    details: RegisterDetails,
+  ) => Promise<{ success: boolean; step?: string | undefined; email?: string | undefined; message?: string | undefined }>;
+  verifySignup: (code: string) => Promise<SignupVerifyResult>;
+  resendSignupCode: () => Promise<{ success: boolean; message?: string | undefined; restart?: boolean | undefined }>;
+  forgotPassword: (email: string) => Promise<{ success: boolean; message?: string | undefined }>;
+  resetPassword: (
+    accessToken: string,
+    password: string,
+  ) => Promise<{ success: boolean; message?: string | undefined }>;
   logout: () => void;
   refreshState: () => void;
   updateProfileData: (data: Partial<Profile>) => Profile;
@@ -279,14 +297,42 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (reply.success && reply.user) {
       return { success: true, isAdmin: openSession(reply.user) };
     }
-    if (reply.step) codeStep.current = reply.step;
-    return { success: false, message: reply.message, step: reply.step, restart: reply.restart };
+    const step = reply.step === "email_code" || reply.step === "totp" ? reply.step : undefined;
+    if (step) codeStep.current = step;
+    return { success: false, message: reply.message, step, restart: reply.restart };
   };
 
-  /** Creates the account. The person then logs in with the password made from their details. */
+  /** Creates the account and sends an email ownership verification code. */
   const registerUser = async (details: RegisterDetails) => {
-    const { success, message } = await centralAuth.register(details);
-    return { success, message };
+    const { success, step, email, message } = await centralAuth.register(details);
+    return { success, step, email, message };
+  };
+
+  const verifySignup = async (code: string): Promise<SignupVerifyResult> => {
+    const reply = await centralAuth.verify("signup_email_code", code);
+    return {
+      success: reply.success,
+      verified: reply.verified,
+      email: reply.email,
+      generatedPassword: reply.generatedPassword,
+      message: reply.message,
+      restart: reply.restart,
+    };
+  };
+
+  const resendSignupCode = async () => {
+    const reply = await centralAuth.resendSignupCode();
+    return { success: reply.success, message: reply.message, restart: reply.restart };
+  };
+
+  const forgotPassword = async (email: string) => {
+    const reply = await centralAuth.forgotPassword(email);
+    return { success: reply.success, message: reply.message };
+  };
+
+  const resetPassword = async (accessToken: string, password: string) => {
+    const reply = await centralAuth.resetPassword(accessToken, password);
+    return { success: reply.success, message: reply.message };
   };
 
   const clearSession = () => {
@@ -523,6 +569,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isLoading,
         login,
         registerUser,
+        verifySignup,
+        resendSignupCode,
+        forgotPassword,
+        resetPassword,
         logout,
         refreshState,
         updateProfileData,
