@@ -70,17 +70,12 @@ export function SiteHeader() {
               </>
             )
           ) : (
-            <>
-              <Link to="/register" className="label-mono hover:text-foreground">
-                Register
-              </Link>
-              <Link
-                to="/login"
-                className="label-mono rounded-sm border border-primary/50 bg-primary/10 px-3.5 py-1.5 text-primary hover:bg-primary/20 font-semibold"
-              >
-                Login
-              </Link>
-            </>
+            <Link
+              to="/login"
+              className="label-mono rounded-sm border border-primary/50 bg-primary/10 px-3.5 py-1.5 text-primary hover:bg-primary/20 font-semibold"
+            >
+              Login
+            </Link>
           )}
         </nav>
       </div>

@@ -148,16 +148,6 @@ function LoginPage() {
               {isSubmitting ? "Signing in..." : "Login"}
             </button>
           </form>
-
-          <div className="mt-6 flex flex-col gap-2 border-t border-border pt-6 text-center text-xs text-muted-foreground">
-            <span>Don't have an account yet?</span>
-            <Link
-              to="/register"
-              className="rounded-sm border border-border bg-surface px-4 py-2 font-semibold text-foreground hover:bg-secondary"
-            >
-              Sign Up (Create Account)
-            </Link>
-          </div>
         </div>
       </main>
 

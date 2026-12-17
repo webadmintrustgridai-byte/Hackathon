@@ -42,7 +42,7 @@ export const central = createCentralAuth({
   applicationId: "hackathon_submission",
   cookiePrefix: "tghack",
   sessionCacheMs: 15_000,
-  allowSignUp: true,
+  allowSignUp: false,
 
   /** Finds the candidate's row in the Users sheet, or adds one as registration used to do. */
   async onCandidateSignIn(candidate, helpers) {
