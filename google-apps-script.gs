@@ -4,14 +4,33 @@
  * Version: 2.1.0
  * 
  * Target Spreadsheet:
- * (the Hackathon Google Sheet: open it and choose Extensions > Apps Script)
- * 
+ * https://docs.google.com/spreadsheets/d/1BC2KM-S5Lgb8G6kVf7YZP1_62mj9BGIbEIV-YilLX3k/edit?gid=0#gid=0
+ * Spreadsheet ID: 1BC2KM-S5Lgb8G6kVf7YZP1_62mj9BGIbEIV-YilLX3k
+ * Deployed Web App URL:
+ * https://script.google.com/macros/s/AKfycbxTB3v-dTYM4S1iPN8ZavnV_q4KiYLb2PcHhfakUHGk8Lu3FT4td7LfHpNKfXu3lFPw/exec
+ *
  * Quick Start / Initialization:
  * 1. To initialize all sheets immediately, select 'initializeAllSheets' or 'setupSheets'
  *    from the function dropdown above and click 'Run'.
  * 2. Or, refresh your Google Sheet and click the menu "⚡ Trustgrid Admin" -> "Initialize / Format All Sheets".
  * =======================================================================
  */
+
+var HACKATHON_SPREADSHEET_ID = "1BC2KM-S5Lgb8G6kVf7YZP1_62mj9BGIbEIV-YilLX3k";
+var HACKATHON_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxTB3v-dTYM4S1iPN8ZavnV_q4KiYLb2PcHhfakUHGk8Lu3FT4td7LfHpNKfXu3lFPw/exec";
+
+function getHackathonSpreadsheet_() {
+  var properties = PropertiesService.getScriptProperties();
+  var propId = String(properties.getProperty("SPREADSHEET_ID") || "").trim();
+  if (propId) {
+    return SpreadsheetApp.openById(propId);
+  }
+  var active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) {
+    return active;
+  }
+  return SpreadsheetApp.openById(HACKATHON_SPREADSHEET_ID);
+}
 
 var SHEET_NAMES = {
   SUBMISSIONS: "Submissions",
@@ -44,7 +63,7 @@ function onOpen() {
  * Direct initialization function - Run this to create all tabs with styled headers!
  */
 function initializeAllSheets() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getHackathonSpreadsheet_();
   
   // 1. Submissions Sheet (Master Table)
   getOrCreateSheet(ss, SHEET_NAMES.SUBMISSIONS, [
@@ -114,7 +133,7 @@ function appDoPost_(e) {
     lock.waitLock(25000);
     locked = true;
 
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = getHackathonSpreadsheet_();
     initializeAllSheets();
 
     var responseData = {};
@@ -192,7 +211,7 @@ function appDoPost_(e) {
  */
 function appDoGet_(e) {
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = getHackathonSpreadsheet_();
     initializeAllSheets();
     
     var params = e && e.parameter ? e.parameter : {};
@@ -665,7 +684,7 @@ function getSheetRowsAsJson(sheet) {
 }
 
 function sortSubmissionsByTime() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getHackathonSpreadsheet_();
   var sheet = ss.getSheetByName(SHEET_NAMES.SUBMISSIONS);
   if (sheet && sheet.getLastRow() > 1) {
     var range = sheet.getRange(2, 1, sheet.getLastRow() - 1, sheet.getLastColumn());
@@ -674,7 +693,7 @@ function sortSubmissionsByTime() {
 }
 
 function sendTestSyncPing() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getHackathonSpreadsheet_();
   initializeAllSheets();
   try {
     var ui = SpreadsheetApp.getUi();
@@ -691,7 +710,7 @@ function getISTTimestamp() {
 }
 
 var CENTRAL_CONFIG = {
-  spreadsheet: function () { return SpreadsheetApp.getActiveSpreadsheet(); },
+  spreadsheet: function () { return getHackathonSpreadsheet_(); },
   sheets: [
     { name: SHEET_NAMES.USERS, emailHeader: "Email" },
     { name: SHEET_NAMES.PROFILES, emailHeader: "Email" },
