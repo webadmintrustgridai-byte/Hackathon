@@ -635,6 +635,10 @@ function AdminPage() {
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-7xl px-6 py-8">
+        <div className="mb-4 flex items-center gap-3">
+          <img src="/trustgrid-logo.png" alt="TRUSTGRID.AI" className="h-7 w-auto object-contain" />
+          <span className="label-mono text-primary font-bold">InternApp – Hackathon · Admin Console</span>
+        </div>
         {/* Admin Navigation Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
           <div className="flex flex-wrap gap-2">

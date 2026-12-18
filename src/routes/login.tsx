@@ -56,10 +56,12 @@ function LoginPage() {
       <main className="mx-auto w-full max-w-md px-6 py-16">
         <div className="panel p-8 bg-card shadow-sm">
           <div className="text-center">
+            <img src="/trustgrid-logo.png" alt="TRUSTGRID.AI" className="h-11 w-auto mx-auto mb-3 object-contain" />
             <span className="label-mono text-primary font-bold">TRUSTGRID.AI PORTAL</span>
             <h1 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Hackathon Participant Login
+              InternApp – Hackathon
             </h1>
+            <p className="mt-1 text-xs font-medium text-muted-foreground">Participant Login</p>
             <p className="mt-2 text-xs text-muted-foreground">
               Sign in with your common credentials to manage your profile, team, and deliverables.
             </p>

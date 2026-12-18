@@ -32,7 +32,7 @@ function DashboardPage() {
         {/* Welcome Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-8">
           <div>
-            <span className="label-mono text-primary font-bold">PARTICIPANT DASHBOARD</span>
+            <span className="label-mono text-primary font-bold">INTERNAPP – HACKATHON · PARTICIPANT DASHBOARD</span>
             <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl text-foreground">
               Welcome, {profile?.full_name || user.email}
             </h1>

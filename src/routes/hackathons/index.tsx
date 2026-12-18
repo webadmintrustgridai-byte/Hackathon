@@ -7,13 +7,13 @@ import { getActiveIndustries, getActiveLevels, getPublishedHackathons } from "@/
 export const Route = createFileRoute("/hackathons/")({
   head: () => ({
     meta: [
-      { title: "Hackathons — TRUSTGRID.AI Industry & Level Challenges" },
+      { title: "Hackathons — InternApp – Hackathon | TRUSTGRID.AI" },
       {
         name: "description",
         content:
           "Browse TRUSTGRID.AI hackathons structured by Level (Level 1, Level 2, Level 3) and Industry: Public Safety, Construction, Healthcare, Manufacturing, Railways, and Pharma.",
       },
-      { property: "og:title", content: "Hackathons Hierarchy — TRUSTGRID.AI" },
+      { property: "og:title", content: "InternApp – Hackathon — TRUSTGRID.AI" },
       {
         property: "og:description",
         content: "Explore engineering sprints structured across Level 1 (Foundation), Level 2 (Engineering/College), and Level 3 (Deep-Tech/Enterprise).",

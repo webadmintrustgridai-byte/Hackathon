@@ -13,9 +13,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link to="/" className="flex items-center gap-3">
-          <img src="/logo.png" alt="TRUSTGRID.AI" className="h-9 w-auto max-h-10 object-contain" />
-          <span className="label-mono hidden text-foreground sm:inline">Hackathon Platform</span>
+        <Link to="/" className="flex items-center gap-2.5 sm:gap-3">
+          <img src="/trustgrid-logo.png" alt="TRUSTGRID.AI" className="h-9 w-auto max-h-10 object-contain shrink-0" />
+          <span className="label-mono text-foreground text-xs sm:text-sm font-bold">InternApp – Hackathon</span>
         </Link>
         
         <nav className="flex items-center gap-3 sm:gap-6 text-xs">
@@ -88,8 +88,8 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-card/40">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <img src="/logo.png" alt="TRUSTGRID.AI" className="h-6 w-auto object-contain" />
-          <span className="label-mono">© 2026 TRUSTGRID.AI — Public Safety Initiative</span>
+          <img src="/trustgrid-logo.png" alt="TRUSTGRID.AI" className="h-6 w-auto object-contain shrink-0" />
+          <span className="label-mono">© 2026 TRUSTGRID.AI • InternApp – Hackathon</span>
         </div>
         <span className="label-mono">Decision support only · Privacy-first by design</span>
       </div>

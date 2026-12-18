@@ -5,13 +5,13 @@ import { CountdownTimer } from "@/components/countdown-timer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "TRUSTGRID.AI — Real-World AI Hackathon Challenges" },
+      { title: "TRUSTGRID.AI | InternApp – Hackathon" },
       {
         name: "description",
         content:
           "Browse live TRUSTGRID.AI hackathon challenges, starting with CROWDLENS: a 64-hour, 200-mark crowd intelligence and public safety build for final-year students.",
       },
-      { property: "og:title", content: "TRUSTGRID.AI — Real-World AI Hackathon Challenges" },
+      { property: "og:title", content: "TRUSTGRID.AI | InternApp – Hackathon" },
       {
         property: "og:description",
         content: "CROWDLENS: 64 hours, 2-member teams, 200 marks. Predict crowd disasters before they happen.",
