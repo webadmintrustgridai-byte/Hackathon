@@ -41,6 +41,8 @@ const adminAction: ActionRule = { access: "admin" };
 export const central = createCentralAuth({
   applicationId: "hackathon_submission",
   cookiePrefix: "tghack",
+  // The administrator signs in with the email and password alone, by the owner's decision.
+  requireAdminMfa: false,
   sessionCacheMs: 15_000,
   allowSignUp: false,
 

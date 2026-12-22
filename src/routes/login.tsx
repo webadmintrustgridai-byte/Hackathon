@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Eye, EyeOff } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
-import { useAuth } from "@/lib/auth-context";
+import { useAuth, type LoginResult } from "@/lib/auth-context";
 
 export const Route = createFileRoute("/login")({
   validateSearch: (search: Record<string, unknown>): { registered?: boolean } =>
@@ -20,12 +20,15 @@ function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [codeRequested, setCodeRequested] = useState(false);
   const [code, setCode] = useState("");
+  const [setup, setSetup] = useState<LoginResult["setup"]>();
+  const [info, setInfo] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setInfo("");
 
     if (!email || !password) {
       setError("Please enter your registered email address and password.");
@@ -40,8 +43,14 @@ function LoginPage() {
       if (result.step) {
         setCode("");
         setCodeRequested(true);
+        setSetup(result.setup);
+        setInfo(result.message || "Enter the verification code to continue.");
+        return;
       }
-      if (result.restart) setCodeRequested(false);
+      if (result.restart) {
+        setCodeRequested(false);
+        setSetup(undefined);
+      }
       setError(result.message || "Invalid credentials.");
       return;
     }
@@ -70,6 +79,12 @@ function LoginPage() {
           {registered && (
             <div className="mt-4 rounded-sm bg-primary/10 border border-primary/30 px-4 py-2.5 text-xs text-foreground">
               Use your registered email address and generated password to log in.
+            </div>
+          )}
+
+          {info && (
+            <div className="mt-4 rounded-sm bg-primary/10 border border-primary/30 px-4 py-2.5 text-xs text-foreground">
+              {info}
             </div>
           )}
 
@@ -118,6 +133,26 @@ function LoginPage() {
                 </button>
               </div>
             </div>
+
+            {setup && (
+              <div className="space-y-2 rounded-sm border border-primary/30 bg-primary/10 px-4 py-3 text-xs text-foreground">
+                <p className="font-semibold">Set up your authenticator (first sign-in only)</p>
+                <p>
+                  Open Google Authenticator or a similar app on your phone, add an account, and scan this QR
+                  code. Then enter the 6-digit code it shows.
+                </p>
+                <img
+                  src={setup.qrCode}
+                  alt="QR code to scan with your authenticator app"
+                  className="mx-auto h-48 w-48 rounded-lg bg-white p-2"
+                />
+                {setup.secret && (
+                  <p className="break-all">
+                    Cannot scan it? Type this key into the app: <strong>{setup.secret}</strong>
+                  </p>
+                )}
+              </div>
+            )}
 
             {codeRequested && (
               <div>

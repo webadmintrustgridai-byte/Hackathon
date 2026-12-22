@@ -20,6 +20,8 @@ export type CentralAdmin = {
 export type CentralStep = {
   step: "email_code" | "totp";
   message: string;
+  /** Sent with "totp" when the administrator has no authenticator yet. */
+  setup?: { qrCode: string; secret: string };
   identity?: undefined;
   cookieHeaders: string[];
 };
@@ -117,7 +119,7 @@ export type CentralAuthOptions = {
   cookiePrefix: string;
   allowReviewers?: boolean;
   allowLargePayloads?: boolean;
-  /** Require Super Admin TOTP authenticator (default true). */
+  /** Require the administrator's TOTP authenticator (default true). */
   requireAdminMfa?: boolean;
   /** Require candidate email OTP on first login / unrecognized devices (default true). */
   requireCandidateOtp?: boolean;
@@ -142,7 +144,7 @@ export type CentralAuth = {
     email: string,
     password: string,
     request: Request,
-  ): Promise<{ factorId: string; qrCode: string; cookieHeaders: string[] }>;
+  ): Promise<{ factorId: string; qrCode: string; secret: string; cookieHeaders: string[] }>;
   changePassword(request: Request, currentPassword: string, newPassword: string): Promise<string[]>;
   clearPendingCookies(request: Request): string[];
   clearSessionCookies(request: Request): string[];
@@ -183,6 +185,8 @@ export type CentralAuth = {
     password: string,
     code: string,
     request: Request,
+    /** With offerSetup, an account without an authenticator gets a QR code instead of an error. */
+    setup?: { offerSetup?: boolean },
   ): Promise<CentralStep | CentralSignIn<CentralAdmin>>;
   signInCandidate(
     email: string,

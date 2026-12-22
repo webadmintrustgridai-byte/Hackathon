@@ -17,13 +17,15 @@ import {
   HACKATHON_DEADLINE_ISO
 } from "./storage";
 import { sendToGoogleSheet, fetchUserDataFromSheet } from "./google-sheets";
-import { centralAuth, type CentralUser } from "./central-client";
+import { centralAuth, type AuthenticatorSetup, type CentralUser } from "./central-client";
 
 export interface LoginResult {
   success: boolean;
   message?: string | undefined;
   /** A code is needed to finish: from the registered email, or from the admin's authenticator. */
   step?: "email_code" | "totp" | undefined;
+  /** The QR code for an administrator who has no authenticator yet. */
+  setup?: AuthenticatorSetup | undefined;
   /** The code step is over and the sign-in starts again. */
   restart?: boolean | undefined;
   isAdmin?: boolean;
@@ -299,7 +301,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     const step = reply.step === "email_code" || reply.step === "totp" ? reply.step : undefined;
     if (step) codeStep.current = step;
-    return { success: false, message: reply.message, step, restart: reply.restart };
+    return { success: false, message: reply.message, step, setup: reply.setup, restart: reply.restart };
   };
 
   /** Creates the account and sends an email ownership verification code. */
